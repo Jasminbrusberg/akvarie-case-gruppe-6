@@ -1,0 +1,546 @@
+/* Baggrund til hele siden */
+body {
+  background-image: url("../img/baggrund-akvarie.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* variabler */
+:root {
+  --off-søhest: 200px; 
+  --off-stribetfisk: 200px; 
+  --off-blå-fisk: 200px; 
+  --off-barbie-fisk: 200px;  
+  --off-guldfisk: 200px; 
+  --off-nemo: 200px; 
+  --off-dory-fisk: 200px; 
+}
+
+/* Scene til fish-tooltips */
+.scene {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Haj */
+.haj {
+  position: absolute;
+  width: 300px;
+  top: 180px;
+  left: 100vw;
+  animation: haj 20s linear infinite;
+  z-index: 20;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+@keyframes haj {
+  0% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+  }
+
+  25% {
+    transform: translateX(-25vw) translateY(0) rotate(0deg);
+  }
+
+  45% {
+    transform: translateX(-45vw) translateY(0) rotate(0deg);
+  }
+
+  /* DYKKER NED I MIDTEN */
+  55% {
+    transform: translateX(-55vw) translateY(120px) rotate(8deg);
+  }
+
+  /* DYKKER OP IGEN */
+  65% {
+    transform: translateX(-65vw) translateY(-80px) rotate(-6deg);
+  }
+
+  80% {
+    transform: translateX(-80vw) translateY(10px) rotate(2deg);
+  }
+
+  100% {
+    transform: translateX(calc(-100vw - 300px)) translateY(0) rotate(0deg);
+  }
+}
+/* Krabben - bevares */
+.krabbe {
+  position: absolute;
+  width: 190px;
+  bottom: -15px;
+  right: 410px;
+  cursor: pointer;
+  display: block;
+}
+
+/* Klikbare fisk */
+.guldfisk,
+.barbie-fisk,
+.blue-fisk,
+.sohest,
+.stribetfisk,
+.dory-fisk
+.nemo
+{
+  position: absolute;
+  cursor: pointer;
+  z-index: 20;
+}
+
+/* Guldfisk */
+.guldfisk {
+  width: 190px;
+  top: 400px;
+  animation: guldfisk 18s linear infinite;
+  left: 100vw;
+}
+
+@keyframes guldfisk {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-100vw - 120px));
+  }
+}
+
+/* Barbie-fisk */
+.barbie-fisk {
+  top: 300px;
+  width: 120px;
+  animation: barbie-fisk 14s linear infinite;
+  left: 100vw;
+}
+
+@keyframes barbie-fisk {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-100vw - 120px));
+  }
+}
+
+/* Blue-fisk */
+
+.blue-fisk {
+  width: 120px;
+  top: 150px;
+  left: 100vw;
+  animation: blue-fisk 12s linear infinite;
+}
+
+@keyframes blue-fisk {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+
+  25% {
+    transform: translateX(-25vw) translateY(-30px);
+  }
+
+  50% {
+    transform: translateX(-50vw) translateY(30px);
+  }
+
+  75% {
+    transform: translateX(-75vw) translateY(-20px);
+  }
+
+  100% {
+    transform: translateX(calc(-100vw - 120px)) translateY(0);
+  }
+}
+
+/* Søhest */
+.sohest {
+  width: 70px;
+  bottom: 30%;
+  display: block;
+  right: calc(100vw + var(--off-søhest));
+  animation: søhest 23s linear infinite;
+}
+
+@keyframes søhest {
+  0% {
+    transform: translateX(0) rotateY(180deg);
+  }
+  100% {
+    transform: translateX(calc(100vw + var(--off-søhest))) rotateY(180deg);
+  }
+}
+
+/* Stribet fisk */
+.stribetfisk {
+  width: 140px;
+  top: 135px;
+  display: block;
+  left: calc(-1 * var(--off-stribetfisk));
+  animation: stribetfisk 15s linear infinite;
+}
+
+/* Få fisk til at svømme op og ned */
+@keyframes stribetfisk {
+  
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  20% {
+    transform: translateX(20vw) translateY(-30px);
+  }
+  40% {
+    transform: translateX(40vw) translateY(30px);
+  }
+  60% {
+    transform: translateX(60vw) translateY(-30px);
+  }
+  80% {
+    transform: translateX(80vw) translateY(30px);
+  }
+  100% {
+    transform: translateX(calc(100vw + var(--off-stribetfisk) + 140px)) translateY(0);
+  }
+}
+
+/* Dory */
+.dory-fisk {
+  width: 100px;
+  top: 250px;
+  left: -200px;
+  animation: dory-fisk 16s linear infinite;
+}
+
+@keyframes dory-fisk {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(100vw +  200px));
+  }
+}
+ 
+
+/* Nemofisk */
+.nemo {
+  right: -200px;
+  top: 250px;
+  position: absolute;
+  width: 100px;
+  animation: nemo 15s linear infinite;
+  cursor: pointer;
+}
+  @keyframes nemo {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-100vw - 120px));
+}
+  }
+
+
+/* Taleboble ved krabbe */
+.tooltip {
+  position: absolute;
+  bottom: 110px;
+  left: 56%;
+  transform: translateX(-50%);
+  background: #cfefff;
+  color: #0b3d5c;
+  padding: 16px 20px;
+  border-radius: 30px;
+  font-family: 'fredoka', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  max-width: 240px;
+  border: 4px solid #8dd9ff;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  opacity: 0;
+  transition: 0.25s;
+}
+
+.tooltip.is-visible {
+  opacity: 1;
+}
+
+/* Fish tooltips */
+.fishTooltip {
+  position: absolute;
+  background: #cfefff;
+  color: #0b3d5c;
+  padding: 16px 20px;
+  border-radius: 30px;
+  font-family: 'fredoka', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  max-width: 260px;
+  width: auto;
+  line-height: 1.3;
+  border: 4px solid #8dd9ff;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  opacity: 0;
+  transition: 0.25s;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.fishTooltip.is-visible {
+  opacity: 1;
+}
+
+/* Musling */
+.ufærdig-musling {
+  width: 110px;
+  position: absolute;
+  bottom: -2%;
+  left: 620px;
+  cursor: pointer;
+}
+
+/* Glimmer */
+.glimmer {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 50%;
+  animation: sparkle 0.8s ease-out forwards;
+}
+
+@keyframes sparkle {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(0.3);
+  }
+}
+
+/* Bund-elementer */
+.tang {
+  width: 290px;
+  display: block;
+  bottom: 20px;
+  left: 265px;
+  position: absolute;
+  z-index: 50;
+}
+
+.pink-koral {
+  width: 150px;
+  display: block;
+  bottom: -30px;
+  right: 0px;
+  position: absolute;
+}
+
+.koral-bl {
+  width: 120px;
+  display: block;
+  bottom: -30px;
+  left: 2px;
+  position: absolute;
+  z-index: 50;
+}
+
+/* Havfrue */
+.havfrue-snakker {
+  position: absolute;
+  bottom: -170px;
+  right: -80px;
+  width: 550px;
+  z-index: 50;
+}
+
+#rod-sostjerne-1 {
+  position: absolute;
+  bottom: 120px;
+  right: 135px;
+  width: 75px;
+  height: 75px;
+}
+
+#rod-sostjerne-2 {
+  position: absolute;
+  bottom: 90px;
+  right: 200px;
+  width: 50px;
+  height: 50px;
+}
+
+.skattekiste {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 300px;
+}
+
+.stjerne {
+  position: absolute;
+  bottom: 12%;
+  left: 12%;
+  width: 100px;
+}
+
+.stjerne2 {
+  position: absolute;
+  bottom: 15%;
+  left: 8%;
+  width: 50px;
+}
+
+/* Bobbel */
+.bobbel {
+  width: 200px;
+  display: block;
+  cursor: pointer;
+  position: absolute;
+  top: 300px;
+  left: 100px;
+  z-index: 60;
+}
+
+.bobbel.pop {
+  animation: pop 0.25s ease-out forwards;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.particle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: lightblue;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: burst 0.5s ease-out forwards;
+}
+
+@keyframes burst {
+  to {
+    transform: translate(var(--x), var(--y));
+    opacity: 0;
+  }
+}
+
+/* Skyggefisk */
+.skygger-fisk {
+  position: absolute;
+  width: 500px;
+  top: 300px;
+  left: 180px;
+  opacity: 0.2;
+}
+
+.skygger-fisk2 {
+  position: absolute;
+  width: 500px;
+  bottom: 60px;
+  left: 600px;
+  opacity: 0.2;
+}
+
+/* U-båd */
+.gul-ubaad {
+  width: 150px;
+  position: absolute;
+  bottom: -2%;
+  left: 620px;
+  cursor: pointer;
+}
+
+/* Sandslot */
+.sandslot {
+  width: 200px;
+  display: block;
+  bottom: -35px;
+  left: 350px;
+  position: absolute;
+}
+
+/* Elementer der ikke skal stjæle klik fra fiskene */
+.skygger-fisk,
+.skygger-fisk2,
+.tang,
+.koral-bl,
+.pink-koral,
+.skattekiste,
+.stjerne,
+.stjerne2,
+.sandslot {
+  pointer-events: none;
+}
+
+
+.krabbe {
+  display: inline-block; /* vigtigt */
+  animation: sway 1s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  0% {
+    transform: translateX(0px);
+  }
+  100% {
+    transform: translateX(15px);
+  }
+}
+
+#gul-ubaad {
+  position: absolute;
+  width: 300px;
+  height: 200px;
+  top: 50px;
+  left: -300px;
+  z-index: 10;
+  transform: scaleX(-1);
+}
+
+
+
+
+.guldfisk,
+.barbie-fisk,
+.blue-fisk,
+.sohest,
+.stribetfisk,
+.dory-fisk {
+  position: absolute;
+  cursor: pointer;
+  z-index: 20;
+}
+
+
+.talebobbel-havfrue {
+ position: absolute;
+  top: 300px;
+  right: 300px;
+  width: 200px;
+  z-index: 30;
+}
+
+ 
+/* Skygge rundt om ubåden*/
+#gul-ubaad {
+  filter: drop-shadow(0 0 10px rgba(255, 230, 100, 0.8));
+}
